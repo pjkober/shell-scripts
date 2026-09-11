@@ -17,7 +17,10 @@
 #                  safari, brave, edge...) via yt-dlp's --cookies-from-browser.
 #                  Recommended if you hit HTTP 429 (Too Many Requests) often.
 #
-# Requirements: yt-dlp, jq
+# Requirements:
+#   - yt-dlp (brew install yt-dlp)
+#   - jq (brew install jq)
+#   - curl-cffi (python3 -m pip install --user --break-system-packages curl-cffi; recommended for yt-dlp browser impersonation)
 #
 # Note on HTTP 429 (Too Many Requests):
 # YouTube heavily rate-limits automatic captions that get auto-TRANSLATED into

@@ -24,6 +24,8 @@ Developers and automated agents reference complete, unambiguous interface contra
 
 ## User Stories
 - [[user-story-0005 — YouTube Subtitle Module Specification]]
+- [[user-story-0018 — Document yt-sub Dependencies]]
+
 
 ## Acceptance Criteria
 - [x] Authoritative specification maintained in `docs/modules/yt-sub.md`.

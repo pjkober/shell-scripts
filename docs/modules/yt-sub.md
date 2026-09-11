@@ -51,6 +51,14 @@ YouTube applies strict rate limits to automatic captions that require translatio
 
 ## 4. Dependencies
 
+### 4.1. Core System Tools
 - `bash` (v4+ recommended, POSIX/Bash compatibility)
-- `yt-dlp` (latest release recommended)
-- `jq` (JSON parsing and filtering)
+- `yt-dlp` (latest release recommended, e.g. via `brew install yt-dlp`)
+- `jq` (JSON parsing and filtering, e.g. via `brew install jq`)
+
+### 4.2. Recommended Python Dependencies
+- `curl-cffi`: Required by `yt-dlp` to enable TLS client impersonation (e.g. Chrome/Safari fingerprints). Prevents connection timeouts (`Read timed out`) and circumvents aggressive YouTube HTTP 429 rate limits:
+  ```bash
+  python3 -m pip install --user --break-system-packages curl-cffi
+  ```
+
