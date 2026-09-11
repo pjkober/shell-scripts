@@ -16,4 +16,6 @@
 - **MANIFEST.md Update:** Update `MANIFEST.md` whenever a directory or key file is added, renamed, or removed. Do this as part of the same task and commit as the file change.
 - **Test Execution Scope:** During local iterations, execute only the specific tests that cover modified or new code (e.g. using class- or method-level filters) to save time and tokens. The full test suite should only be run when preparing to finalize the task.
 - **Git Commit Granularity Rule:** Every completed task must conclude with its own separate git commit. If the user explicitly requests 'one-by-one' execution, a dedicated commit must be created immediately after each individual step or atomic change.
+- **Transient Directory Auto-Cleanup Authorization:** The AI agent is fully pre-authorized to create, overwrite, and delete any files, logs, or subdirectories within `tmp/` (preserving only `tmp/.gitkeep`) without requesting user confirmation.
 - **Best-Practice Enforcement:** If a proposed solution is not compliant with best practices, the AI must inform the user, explain/justify the recommended best-practice solution, and ask the user which option to implement before proceeding.
+

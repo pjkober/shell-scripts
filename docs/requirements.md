@@ -19,7 +19,7 @@ The repository contains modular, standalone shell scripts engineered for UNIX-li
 | `knowledge/` | Shared domain and design principles. | Houses foundational guides like [KISS](../knowledge/kiss.md) and [SOLID](../knowledge/solid.md). |
 | `templates/` | Standardized templates for project artifacts. | Standardized blueprints for epics, features, user stories, and tasks. |
 | `tests/` | Automated test suites. | Standalone Bash test scripts (`test_<script>.sh`). |
-| `tmp/` | Transient scratch directory for temporary outputs and intermediate script artifacts. | Contents ignored by Git (`.gitignore`); directory tracked via `.gitkeep`. |
+| `tmp/` | Transient scratch directory for temporary outputs and intermediate script artifacts. | Contents ignored by Git (`.gitignore`); directory tracked via `.gitkeep`. AI agent is pre-authorized for unattended cleanup. |
 
 
 ---
