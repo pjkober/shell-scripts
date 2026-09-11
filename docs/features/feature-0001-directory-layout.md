@@ -27,6 +27,7 @@ Users and automation tools locate executable scripts in `scripts/` with predicta
 - [[user-story-0001 — Standardize Script Directory]]
 - [[user-story-0002 — Maintain Project Manifest]]
 - [[user-story-0014 — Standardize Manifest Directory Descriptions]]
+- [[user-story-0015 — Transient Scratch Directory]]
 
 
 ## Acceptance Criteria

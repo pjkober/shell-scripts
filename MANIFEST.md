@@ -14,6 +14,7 @@ This file is a living index. Update it as new directories and files are added to
 │   └── [scripts/yt-sub.sh](scripts/yt-sub.sh) # YouTube metadata and subtitle extraction utility
 ├── [templates/](templates/)             # Standardized blueprints for epics, features, stories, tasks
 ├── [tests/](tests/)                     # Automated Bash test suites
+├── [tmp/](tmp/)                         # Transient scratch directory for runtime artifacts (git-ignored)
 ├── [.gitignore](.gitignore)               # Git ignore patterns for OS and temporary artifacts
 ├── [AGENTS.md](AGENTS.md)               # AI agent rules, constraints, and conventions
 ├── [MANIFEST.md](MANIFEST.md)           # Living project structure map and index

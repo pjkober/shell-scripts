@@ -15,5 +15,7 @@ Thumbs.db
 *~
 
 # Test and runtime artifacts
-/tmp/
+/tmp/*
+!/tmp/.gitkeep
 /scratch/
+
