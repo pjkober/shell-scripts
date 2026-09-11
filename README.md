@@ -1,43 +1,39 @@
 # Shell Scripts
 
-Standalone, production-grade shell scripts designed to perform specific, self-contained automation tasks.
+A repository of modular, production-grade shell scripts designed for UNIX-like environments (macOS, Linux). Each script is engineered to perform a self-contained automation task with strict error handling, robust validation, and predictable exit behavior.
 
-## Directories
+## Directory Structure
 
-* `scripts/` — Executable shell scripts that perform specific tasks.
-* `docs/` — Single Source of Truth (SSOT) architecture, requirements, and module specifications.
-* `knowledge/` — Core architectural guidelines and software design principles ([KISS](knowledge/kiss.md), [SOLID](knowledge/solid.md)).
-* `templates/` — Blueprints for Epics, Features, User Stories, and Tasks.
-* `tests/` — Automated Bash test suites used to verify script correctness and error handling.
+* `scripts/` — Executable standalone shell scripts (`chmod +x`).
+* `docs/` — Single Source of Truth (SSOT) architecture, system requirements, and module specifications.
+  * `docs/modules/` — Authoritative technical specifications and usage guides for individual scripts.
+  * `docs/requirements.md` — Authoritative repository engineering and version control standards.
+* `knowledge/` — Core software design principles ([KISS](knowledge/kiss.md), [SOLID](knowledge/solid.md)).
+* `templates/` — Standardized blueprints for Epics, Features, User Stories, and Tasks.
+* `tests/` — Automated Bash test suites verifying CLI arguments, execution flows, and exit codes.
+* `MANIFEST.md` — Living project structure map indexing all repository files.
 
-## Script Inventory
+## Documentation & Script Usage
 
-| Script | Purpose | Dependencies | Documentation |
-| :--- | :--- | :--- | :--- |
-| [`scripts/yt-sub.sh`](scripts/yt-sub.sh) | Downloads JSON metadata and prioritized SRT subtitles for YouTube videos. | `bash`, `yt-dlp`, `jq` | [docs/modules/yt-sub.md](docs/modules/yt-sub.md) |
+To adhere to the Single Source of Truth (SSOT) principle, usage instructions, options, and operational caveats are documented independently for each script:
+* Refer to `docs/modules/<script-name>.md` for comprehensive technical specifications and usage details.
+* Each script provides inline documentation and usage syntax via its help flag:
+  ```bash
+  ./scripts/<script-name>.sh -h
+  ```
 
-### Using `scripts/yt-sub.sh`
+## Engineering Standards
 
-```bash
-# Basic usage
-./scripts/yt-sub.sh "https://www.youtube.com/watch?v=Ym1-di03qvo" [output_dir]
-
-# Reusing browser cookies to avoid HTTP 429 rate limits
-./scripts/yt-sub.sh -b chrome "https://www.youtube.com/watch?v=Ym1-di03qvo"
-```
-
-## Script Engineering Standards
-
-Every script in `scripts/` must strictly comply with the following standards:
-1. **Header Block:** Include a descriptive header containing purpose, usage examples, available options, and external tool dependencies.
-2. **Error Safety:** Execute with strict error flags (`set -euo pipefail`).
-3. **Quoting:** Quote all variable expansions to prevent globbing and word splitting.
-4. **Single Responsibility:** Perform one well-defined task with appropriate exit codes (0 for success, non-zero for failures).
+All scripts in this repository strictly adhere to the engineering standards defined in [docs/requirements.md](docs/requirements.md):
+1. **Error Safety:** Strict execution mode (`set -euo pipefail`).
+2. **Robust Quoting:** All variable expansions quoted to eliminate word splitting and pathname expansion bugs.
+3. **Header Documentation:** Standardized commentary detailing purpose, usage syntax, options, and dependencies.
+4. **Exit Codes:** Deterministic exit status (0 for success, non-zero on error) with informative status messages directed to `stderr`.
 
 ## Testing
 
-Automated testing is organized in `tests/` using standalone Bash test scripts (`tests/test_<script_name>.sh`):
+Automated verification is performed via isolated Bash test scripts:
 ```bash
-# Run tests for a specific script
-./tests/test_yt-sub.sh
+# Execute test suite for a given script
+./tests/test_<script-name>.sh
 ```

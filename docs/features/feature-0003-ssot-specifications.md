@@ -26,6 +26,7 @@ Clear, non-duplicative technical documentation ensures consistency and prevents 
 ## User Stories
 - [[user-story-0004 — System Requirements Specification]]
 - [[user-story-0010 — Enforce Single Source of Truth]]
+- [[user-story-0013 — Decouple README From Individual Scripts]]
 
 ## Acceptance Criteria
 - [x] `docs/requirements.md` establishes repository SSOT.
