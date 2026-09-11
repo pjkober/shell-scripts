@@ -27,6 +27,7 @@ Ensures `yt-sub.sh` operates predictably, rejects invalid arguments gracefully, 
 ## User Stories
 - [[user-story-0006 — Verify YouTube Subtitle Script]]
 - [[user-story-0011 — Live Subtitle Download Tests]]
+- [[user-story-0019 — Comprehensive Test Coverage for yt-sub.sh]]
 
 ## Acceptance Criteria
 - [x] Test suite `tests/test_yt-sub.sh` verifies input parameters and failure modes.
