@@ -24,6 +24,8 @@ Users obtain ready-to-use `.srt` subtitles without manually selecting language c
 
 ## User Stories
 - [[user-story-0008 — Download Prioritized Subtitles]]
+- [[user-story-0017 — Fix Completion Output Trailing Newline Formatting]]
+
 
 ## Acceptance Criteria
 - [x] Selects single optimal subtitle track based on language priority.

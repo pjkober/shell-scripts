@@ -228,4 +228,5 @@ else
   exit 1
 fi
 
-echo "==> Done: $SLIM_JSON + $DST /n"
+echo "==> Done: $SLIM_JSON + $DST"
+echo ""
