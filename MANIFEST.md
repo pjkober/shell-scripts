@@ -9,7 +9,7 @@ This file is a living index. Update it as new directories and files are added to
 │   ├── [docs/requirements.md](docs/requirements.md) # System requirements and engineering standards
 │   ├── [docs/tasks/](docs/tasks/)       # Concrete implementation tasks
 │   └── [docs/user-stories/](docs/user-stories/) # User stories and acceptance criteria
-├── [knowledge/](knowledge/)             # Foundational software principles (KISS, SOLID)
+├── [knowledge/](knowledge/)             # Domain knowledge, concept definitions, and architecture principles
 ├── [scripts/](scripts/)                 # Executable standalone shell scripts
 │   └── [scripts/yt-sub.sh](scripts/yt-sub.sh) # YouTube metadata and subtitle extraction utility
 ├── [templates/](templates/)             # Standardized blueprints for epics, features, stories, tasks

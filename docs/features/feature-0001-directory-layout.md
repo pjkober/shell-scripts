@@ -26,6 +26,8 @@ Users and automation tools locate executable scripts in `scripts/` with predicta
 ## User Stories
 - [[user-story-0001 — Standardize Script Directory]]
 - [[user-story-0002 — Maintain Project Manifest]]
+- [[user-story-0014 — Standardize Manifest Directory Descriptions]]
+
 
 ## Acceptance Criteria
 - [x] `README.md` references `scripts/` rather than `bin/`.
