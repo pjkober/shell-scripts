@@ -60,3 +60,15 @@ Automated testing is performed via standalone Bash test scripts located in `test
 - Test scripts must be named `tests/test_<script_name>.sh`.
 - Tests must verify command line syntax, flag handling, expected exit codes, and output artifacts.
 - Tests should mock or simulate network/external calls where practical to allow isolated, reproducible runs.
+
+---
+
+## 5. Version Control & Commit Workflow
+
+Repository changes are tracked using Git under the following conventions:
+- **Default Branch:** `main`.
+- **Commit Granularity:** Every completed task must conclude with its own separate Git commit.
+- **One-By-One Execution Mode:** When the user explicitly requests `one-by-one` execution, an individual commit must be created immediately following each atomic change or step.
+- **Commit Messages:** Follow Conventional Commits format (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`) referencing the task or story ID where applicable.
+- **Repository Hygiene:** All transient, editor, and OS-specific files (`.DS_Store`, swap files, test temp directories) must be excluded via `.gitignore`.
+

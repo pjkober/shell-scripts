@@ -23,6 +23,7 @@ Ensure consistent software quality, traceable requirements, and predictable AI a
 - Repository engineering standards in `docs/requirements.md`.
 - Tailored blueprints in `templates/` for shell scripts.
 - Single Source of Truth enforcement rules.
+- Git version control and task commit workflow policies.
 
 ### Out of Scope
 - Specific script implementations and functional verification (managed in dedicated script epics).
@@ -30,6 +31,7 @@ Ensure consistent software quality, traceable requirements, and predictable AI a
 ## Features
 - [[feature-0002 — Shell Script Process Templates]]
 - [[feature-0003 — Single Source of Truth Standards]]
+- [[feature-0009 — Git Version Control]]
 
 ## Success Criteria & Definition of Done
 - Engineering standards authoritatively established in `docs/requirements.md`.
