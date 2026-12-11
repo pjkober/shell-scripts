@@ -4,14 +4,20 @@ A repository of modular, production-grade shell scripts designed for UNIX-like e
 
 ## Directory Structure
 
-* `scripts/` — Executable standalone shell scripts (`chmod +x`).
-* `docs/` — Single Source of Truth (SSOT) architecture, system requirements, and module specifications.
-  * `docs/modules/` — Authoritative technical specifications and usage guides for individual scripts.
-  * `docs/requirements.md` — Authoritative repository engineering and version control standards.
-* `knowledge/` — Core software design principles ([KISS](knowledge/kiss.md), [SOLID](knowledge/solid.md)).
-* `templates/` — Standardized blueprints for Epics, Features, User Stories, and Tasks.
-* `tests/` — Automated Bash test suites verifying CLI arguments, execution flows, and exit codes.
-* `MANIFEST.md` — Living project structure map indexing all repository files.
+* [`scripts/`](scripts/) — Executable standalone shell scripts (`chmod +x`).
+* [`docs/`](docs/) — Single Source of Truth (SSOT) architecture, system requirements, and module specifications.
+  * [`docs/modules/`](docs/modules/) — Authoritative technical specifications and usage guides for individual scripts.
+  * [`docs/requirements.md`](docs/requirements.md) — Authoritative repository engineering and version control standards.
+* [`knowledge/`](knowledge/) — Core software design principles ([KISS](knowledge/kiss.md), [SOLID](knowledge/solid.md)).
+* [`templates/`](templates/) — Standardized blueprints for Epics, Features, User Stories, and Tasks.
+* [`tests/`](tests/) — Automated Bash test suites verifying CLI arguments, execution flows, and exit codes.
+* [`MANIFEST.md`](MANIFEST.md) — Living project structure map indexing all repository files.
+
+## Available Scripts
+
+| Script | Description | Documentation |
+| :--- | :--- | :--- |
+| [`yt-sub.sh`](scripts/yt-sub.sh) | Downloads curated YouTube video JSON metadata and prioritized SRT subtitles while avoiding HTTP 429 rate limits. | [Module Spec](docs/modules/yt-sub.md) |
 
 ## Documentation & Script Usage
 
