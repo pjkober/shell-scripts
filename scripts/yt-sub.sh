@@ -79,13 +79,13 @@ fi
 command -v yt-dlp >/dev/null 2>&1 || { echo "ERROR: yt-dlp not found (brew install yt-dlp)" >&2; exit 1; }
 command -v jq     >/dev/null 2>&1 || { echo "ERROR: jq not found (brew install jq)" >&2; exit 1; }
 
-mkdir -p "$OUT_DIR"
-cd "$OUT_DIR"
+mkdir -p -- "$OUT_DIR"
+cd -- "$OUT_DIR"
 
 # --- Step 1: one request -> full JSON, then extract id from it -----------------
 echo "==> Fetching metadata..."
 TMP_JSON="$(mktemp ./.tmp-XXXXXX.json)"
-trap 'rm -f "$TMP_JSON"' EXIT
+trap 'rm -f -- "$TMP_JSON"' EXIT
 
 if ! yt-dlp ${COOKIE_OPTS[@]+"${COOKIE_OPTS[@]}"} --skip-download --dump-json "$URL" > "$TMP_JSON" 2>/tmp/yt-dlp-err.log; then
   echo "ERROR: failed to fetch metadata. Log:" >&2
@@ -93,9 +93,9 @@ if ! yt-dlp ${COOKIE_OPTS[@]+"${COOKIE_OPTS[@]}"} --skip-download --dump-json "$
   exit 1
 fi
 
-VIDEO_ID="$(jq -r '.id' "$TMP_JSON")"
+VIDEO_ID="$(jq -r '.id' -- "$TMP_JSON")"
 BIG_JSON="${VIDEO_ID}.BIG.json"
-mv "$TMP_JSON" "$BIG_JSON"
+mv -- "$TMP_JSON" "$BIG_JSON"
 trap - EXIT
 
 echo "    Video ID: $VIDEO_ID"
@@ -114,19 +114,19 @@ jq '{
     | with_entries(select(.key | test("^(en|pl)$")))
     | map_values(map(select(.ext == "srt")))
   )
-}' "$BIG_JSON" > "$SLIM_JSON"
+}' -- "$BIG_JSON" > "$SLIM_JSON"
 
 echo "    Slim JSON: $SLIM_JSON"
 
 # remove BIG JSON
-rm -f "$BIG_JSON"
+rm -f -- "$BIG_JSON"
 echo "    Removed BIG JSON"
 
 # --- Step 2: check subtitle availability ----------------------------------------
-HAS_AUTHOR_SUBS="$(jq -r '(.subtitles // {}) | length > 0' "$SLIM_JSON")"
-AUTHOR_LANGS="$(jq -r '(.subtitles // {}) | keys | join(",")' "$SLIM_JSON")"
-AUTO_LANGS="$(jq -r '(.automatic_captions // {}) | keys | join(",")' "$SLIM_JSON")"
-ORIG_LANG="$(jq -r '.language // empty' "$SLIM_JSON")"
+HAS_AUTHOR_SUBS="$(jq -r '(.subtitles // {}) | length > 0' -- "$SLIM_JSON")"
+AUTHOR_LANGS="$(jq -r '(.subtitles // {}) | keys | join(",")' -- "$SLIM_JSON")"
+AUTO_LANGS="$(jq -r '(.automatic_captions // {}) | keys | join(",")' -- "$SLIM_JSON")"
+ORIG_LANG="$(jq -r '.language // empty' -- "$SLIM_JSON")"
 ORIG_BASE="${ORIG_LANG%%-*}"
 
 echo "    Author subtitles: $HAS_AUTHOR_SUBS ${AUTHOR_LANGS:+(${AUTHOR_LANGS})}"
@@ -145,25 +145,25 @@ pick_lang() {
   list="$(echo "$langs" | tr ',' '\n')"
 
   # 1) exact match on the original language code
-  if [[ -n "$ORIG_LANG" ]] && echo "$list" | grep -qx "$ORIG_LANG"; then
+  if [[ -n "$ORIG_LANG" ]] && echo "$list" | grep -qx -- "$ORIG_LANG"; then
     echo "$ORIG_LANG"; return
   fi
 
   # 2) base code match (e.g. "pt" for "pt-BR")
-  if [[ -n "$ORIG_BASE" ]] && echo "$list" | grep -qx "$ORIG_BASE"; then
+  if [[ -n "$ORIG_BASE" ]] && echo "$list" | grep -qx -- "$ORIG_BASE"; then
     echo "$ORIG_BASE"; return
   fi
 
   # 3) any code starting with the base ("pt-BR", "pt-PT", ...)
   local prefix_match
-  prefix_match="$(echo "$list" | grep -i "^${ORIG_BASE}-" | head -n1)"
+  prefix_match="$(echo "$list" | grep -i -- "^${ORIG_BASE}-" | head -n1)"
   if [[ -n "$prefix_match" ]]; then
     echo "$prefix_match"; return
   fi
 
   # 4) en / pl
   for pref in en pl; do
-    if echo "$list" | grep -qx "$pref"; then
+    if echo "$list" | grep -qx -- "$pref"; then
       echo "$pref"; return
     fi
   done
@@ -224,7 +224,7 @@ SRC="${VIDEO_ID}.${SUB_LANG}.srt"
 DST="${VIDEO_ID}-${SUB_LANG}.srt"
 
 if [[ -f "$SRC" ]]; then
-  mv "$SRC" "$DST"
+  mv -- "$SRC" "$DST"
   echo "    Saved: $DST"
 else
   echo "ERROR: expected subtitle file not found: $SRC" >&2

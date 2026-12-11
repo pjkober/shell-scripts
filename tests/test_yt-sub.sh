@@ -487,6 +487,25 @@ assert_fails_with_message "Fails when expected subtitle file is missing after do
   env PATH="${MOCK_BIN}:$PATH" "$TARGET_SCRIPT" "https://www.youtube.com/watch?v=missing_vid" "$MOCK_STATE"
 rm -rf "$MOCK_STATE"
 
+# Test 22b: Video ID starting with '-' and '_' (e.g. -_aZAt5TOSo) succeeds cleanly
+MOCK_STATE="$(mktemp -d)"
+cat << 'EOF' > "$MOCK_STATE/meta.json"
+{"id":"-_aZAt5TOSo","title":"Dash Underscore Video","language":"en","subtitles":{"en":[{"ext":"srt"}]},"automatic_captions":{}}
+EOF
+export MOCK_STATE_DIR="$MOCK_STATE"
+set +e
+env PATH="${MOCK_BIN}:$PATH" "$TARGET_SCRIPT" "https://www.youtube.com/watch?v=-_aZAt5TOSo" "$MOCK_STATE" >/dev/null 2>&1
+CODE=$?
+set -e
+if [[ $CODE -eq 0 ]] && [[ -f "${MOCK_STATE}/-_aZAt5TOSo.json" ]] && [[ -f "${MOCK_STATE}/-_aZAt5TOSo-en.srt" ]] && [[ ! -f "${MOCK_STATE}/-_aZAt5TOSo.BIG.json" ]]; then
+  echo "  [PASS] Handles video ID starting with '-' and '_' (-_aZAt5TOSo)"
+  PASSED=$((PASSED + 1))
+else
+  echo "  [FAIL] Failed handling video ID starting with '-' and '_' (exit code $CODE)"
+  FAILED=$((FAILED + 1))
+fi
+rm -rf "$MOCK_STATE"
+
 teardown_mock_env
 
 # ==============================================================================
